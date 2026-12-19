@@ -24,6 +24,9 @@ DEFAULT_ANCHORS = {
     "Male": ("oleg",),
     "Female": ("zina",),
 }
+# oleg сам по себе говорит медленно; с темпом aidar разборчивость остаётся,
+# а речь заметно быстрее. Темп eugene, наоборот, ломает разборчивость.
+ANCHOR_REST = {"oleg": "aidar"}
 # Темп/интонацию случайного кандидата берём у стандартного голоса.
 REST_SPEAKER = {"Male": "eugene", "Female": "xenia"}
 PROBE_TEXTS = (
@@ -79,6 +82,10 @@ def load_anchors(model, voices_dir, sex, names=None):
         for name in fallback.get(sex, ()):
             if name in builtin:
                 anchors.append((name, builtin[name]))
+    for i, (name, emb) in enumerate(anchors):
+        alt = ANCHOR_REST.get(name)
+        if alt and alt in builtin:
+            anchors[i] = (name, torch.stack([emb[0], builtin[alt][1]]))
     return anchors
 
 
