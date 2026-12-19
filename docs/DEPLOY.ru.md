@@ -72,5 +72,5 @@ bash scripts/install_root.sh
 |--------|-----|
 | Silero builtin | aidar, baya, kseniya, xenia, eugene |
 | Silero роли | oleg, zina, garithos, maiev, myron, narrator, captain, doctor, bartender, scientist, security, clown |
-| Piper | denis, dmitri, irina, ruslan |
+| Piper | denis, dmitri, irina, ruslan, natasha |
 | Silero custom | viktor … sofia (16 шт.) |

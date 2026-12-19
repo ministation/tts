@@ -59,6 +59,12 @@
   sex: Male
   speaker: ruslan
 
+- type: ttsVoice
+  id: Natasha
+  name: tts-voice-name-natasha
+  sex: Female
+  speaker: natasha
+
 # --- Silero custom ---
 - type: ttsVoice
   id: Viktor

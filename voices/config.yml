@@ -141,6 +141,13 @@ voices:
     source: custom
     engine: piper
     description: Piper RU Ruslan — мужской, низкий
+  natasha:
+    name: Наташа
+    sex: Female
+    fallback: xenia
+    source: custom
+    engine: piper
+    description: Piper RU Natasha, женский, мягкий
 
   # --- Silero custom .pt ---
   viktor:

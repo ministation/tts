@@ -378,8 +378,15 @@ def synthesize(text, speaker_id=None, onnx_path=None, sample_rate=22050):
         sr = int(getattr(getattr(voice, "config", None), "sample_rate", None) or sample_rate)
         return np.zeros(sr // 10, dtype=np.float32), sr
 
-    # Предпочитаем путь через фонемы без пробелов/знаков
-    if hasattr(voice, "phonemize") and hasattr(voice, "phonemes_to_ids"):
+    # Ручные правки фонем (ь/р/л, выкидывание знаков) настроены на старые
+    # модели Piper 1.0. Модели 1.5+ (natasha и новее) используют свой набор
+    # фонем, и этот путь ломает им разборчивость, поэтому идём стоковым путём.
+    piper_version = str(getattr(getattr(voice, "config", None), "piper_version", "0"))
+    try:
+        version = tuple(int(x) for x in piper_version.split(".")[:2])
+    except ValueError:
+        version = (0, 0)
+    if version < (1, 5) and hasattr(voice, "phonemize") and hasattr(voice, "phonemes_to_ids"):
         return _synthesize_from_phonemes(voice, text)
 
     chunks = []

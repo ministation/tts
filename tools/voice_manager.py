@@ -160,15 +160,15 @@ def cmd_install(args):
     dst = os.path.join("voices", f"{speaker}.pt")
     shutil.copy2(src, dst)
     print(f"Установлено: {dst}")
-        add_voice_to_config(
-            speaker,
-            args.name or speaker,
-            args.sex,
-            args.fallback,
-            args.description or "",
-            source="custom",
-            engine="silero",
-        )
+    add_voice_to_config(
+        speaker,
+        args.name or speaker,
+        args.sex,
+        args.fallback,
+        args.description or "",
+        source="custom",
+        engine="silero",
+    )
     print("Режим: custom (используется .pt). Вернуть чистый Silero: use-builtin")
 
 

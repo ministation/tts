@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Установка пакета из 20 быстрых голосов для SS14 TTS.
+Установка пакета из 21 быстрого голоса для SS14 TTS.
 
-- 4× Piper RU (ONNX, лучшее качество среди открытых RU на CPU)
+- 5× Piper RU (ONNX, лучшее качество среди открытых RU на CPU)
 - 16× Silero custom .pt (быстрый синтез, уникальный тембр)
 
 Запуск:
@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import os
-import random
 import shutil
 import sys
 
@@ -22,7 +21,6 @@ os.chdir(ROOT)
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-SAMPLE_RATE = 24000
 HF_REPO = "rhasspy/piper-voices"
 
 # Официальные русские Piper (все доступные medium)
@@ -59,6 +57,14 @@ PIPER_VOICES = [
         "hf": "ru/ru_RU/ruslan/medium/ru_RU-ruslan-medium",
         "description": "Piper RU Ruslan — мужской, низкий",
     },
+    {
+        "id": "natasha",
+        "name": "Наташа",
+        "sex": "Female",
+        "fallback": "xenia",
+        "hf": "ru/ru_RU/natasha/medium/ru_RU-natasha-medium",
+        "description": "Piper RU Natasha (Piper 1.5+), женский, мягкий",
+    },
 ]
 
 # Дополнительные быстрые Silero .pt под роли станции
@@ -80,14 +86,6 @@ SILERO_VOICES = [
     {"id": "daria", "name": "Дарья", "sex": "Female", "fallback": "xenia", "description": "Silero custom — женский"},
     {"id": "sofia", "name": "София", "sex": "Female", "fallback": "kseniya", "description": "Silero custom — женский"},
 ]
-
-WARMUP = [
-    "Капитан, доложите обстановку на мостике.",
-    "Внимание! Обнаружена утечка плазмы в инженерном отсеке.",
-    "Медицинский отсек открыт. Если вам плохо — приходите.",
-    "Добро пожаловать на станцию. Соблюдайте технику безопасности.",
-]
-
 
 def download_piper(voice: dict):
     from huggingface_hub import hf_hub_download
@@ -145,6 +143,7 @@ def load_silero():
 
 
 def make_silero_voice(model, voice: dict):
+    from src.VoiceGen import generate_voices
     from src.VoiceRegistry import add_voice_to_config
 
     voice_id = voice["id"]
@@ -153,15 +152,19 @@ def make_silero_voice(model, voice: dict):
 
     if not os.path.isfile(pt_path):
         print(f"  генерирую Silero {voice_id}...")
-        for _ in range(3):
-            model.apply_tts(
-                text=random.choice(WARMUP),
-                speaker="random",
-                sample_rate=SAMPLE_RATE,
-                put_accent=True,
-                put_yo=False,
-            )
-        model.save_random_voice(pt_path)
+        results = generate_voices(
+            model,
+            [{"id": voice_id, "sex": voice["sex"], "name": voice["name"]}],
+            out_dir="voices",
+            preview_dir=None,
+            strategy="anchor",
+            sigma=(0.7, 1.15),
+            attempts=10,
+            seed=sum(ord(c) for c in voice_id),
+            log=lambda *_args, **_kwargs: None,
+        )
+        if not results or not results[0].get("ok"):
+            raise RuntimeError(f"Не удалось сгенерировать голос {voice_id}")
     else:
         print(f"  уже есть {pt_path}")
 
@@ -220,8 +223,8 @@ def sync_game_files(voice_ids: list):
 
 
 def main():
-    print("=== Пакет 20 быстрых голосов ===\n")
-    print("1/2 Piper RU (4 голоса)...")
+    print("=== Пакет 21 быстрого голоса ===\n")
+    print("1/2 Piper RU (5 голосов)...")
     installed = []
     for v in PIPER_VOICES:
         installed.append(download_piper(v))
