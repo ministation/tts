@@ -63,13 +63,24 @@ cd /home/ss14_user/ss14_tts_api && bash scripts/install_root.sh
 
 **Полный гайд:** [docs/GUIDE.ru.md](docs/GUIDE.ru.md)
 
-**Пакет 20 быстрых голосов одной командой:**
+**Пакет быстрых голосов одной командой (5 Piper + 16 Silero):**
 ```powershell
 python -m pip install -r requirements.txt
 scripts\setup_piper.bat
 python tools/install_fast_pack.py
 python ss14tts.py
 ```
+
+**Быстро сгенерировать новые Silero-голоса на CPU (без видеокарты):**
+```bash
+python tools/generate_voices.py --fill-missing
+# больше голосов: 10 новых женских с регистрацией в config.yml и прототипах
+python tools/generate_voices.py --count 10 --sex female --prefix voice --register --sync-game
+```
+Генератор берёт голос-якорь того же пола, добавляет возмущение и проверяет
+высоту тона, разборчивость (faster-whisper) и отличие от уже звучащих голосов
+(ECAPA). Превью для прослушивания кладутся в `previews/`. Один голос занимает
+десятки секунд на CPU (с `--no-asr --no-ecapa` быстрее), `.pt` весит около 2 КБ.
 
 Свои клоны (долгое обучение): http://127.0.0.1:5000/train
 

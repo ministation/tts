@@ -24,6 +24,7 @@ tts-voice-name-denis = Денис
 tts-voice-name-dmitri = Дмитрий
 tts-voice-name-irina = Ирина
 tts-voice-name-ruslan = Руслан
+tts-voice-name-natasha = Наташа
 
 tts-voice-name-viktor = Виктор
 tts-voice-name-andrei = Андрей

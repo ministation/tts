@@ -5,3 +5,4 @@ clone_venv/
 piper_venv/
 models/
 *.onnx
+previews/

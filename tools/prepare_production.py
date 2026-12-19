@@ -17,8 +17,10 @@ sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
 KEEP_IDS = {
+    # Якоря для быстрой генерации новых Silero-голосов
+    "oleg", "zina",
     # Piper
-    "denis", "dmitri", "irina", "ruslan",
+    "denis", "dmitri", "irina", "ruslan", "natasha",
     # Silero custom
     "viktor", "andrei", "sergei", "pavel", "nikita", "roman", "anton", "maxim",
     "anna", "maria", "elena", "olga", "natalia", "svetlana", "daria", "sofia",
@@ -67,7 +69,7 @@ def main():
     print("\n=== Установка Piper + Silero пакета ===")
     import runpy
     runpy.run_path(os.path.join(ROOT, "tools", "install_fast_pack.py"), run_name="__main__")
-    print("\nГотово. Продакшен-голоса: Piper(4) + Silero custom(16) + builtin/роли.")
+    print("\nГотово. Продакшен-голоса: Piper(5) + Silero custom(16) + builtin/роли.")
 
 
 if __name__ == "__main__":
